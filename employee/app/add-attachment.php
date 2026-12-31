@@ -10,7 +10,7 @@ header("location:../attachments.php?r=2290");
 }else{
 	
 try {
-$conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+$conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 $stmt = $conn->prepare("INSERT INTO tbl_other_attachments (member_no, title, issuer, attachment) VALUES ('$myid', :title, :issuer, '$certificate')");
 $stmt->bindParam(':title', $title);
