@@ -63,7 +63,7 @@ try {
     $email = $_POST['email'];
     $login = md5($_POST['password']);
 	
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $stmt = $conn->prepare("INSERT INTO tbl_users (first_name, last_name, email, last_login, login, role, member_no) 
 	VALUES (:fname, :lname, :email, :lastlogin, :login, :role, :memberno)");
@@ -96,7 +96,7 @@ try {
     $email = $_POST['email'];
     $login = md5($_POST['password']);
 	
-    $conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+    $conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $stmt = $conn->prepare("INSERT INTO tbl_users (first_name, title, email, last_login, login, role, member_no) 
 	VALUES (:fname, :title, :email, :lastlogin, :login, :role, :memberno)");
