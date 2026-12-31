@@ -9,7 +9,7 @@ $certificate = addslashes(file_get_contents($_FILES['certificate']['tmp_name']))
 if ($certificate == "") {
 	
 try {
-$conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+$conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
@@ -32,7 +32,7 @@ if ($_FILES["certificate"]["size"] > 1000000) {
 header("location:../training.php?r=2290");
 }else{
 try {
-$conn = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
+$conn = new PDO("mysql:host=$servername;dbname=$dbname;charset=utf8mb4", $username, $password);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 	
