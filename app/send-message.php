@@ -9,6 +9,8 @@ require '../mail/PHPMailerAutoload.php';
 
 $mail = new PHPMailer;
 
+$mail->CharSet = 'UTF-8';
+$mail->Encoding = 'base64';
 
 $mail->isSMTP();                                      
 $mail->Host = $smtp_host;
